@@ -1,0 +1,7 @@
+Orthofinder code for phylogenetic analysis
+Protein
+orthofinder -t 6 -f ../../Ensembl_Data/Protein/longest_for_orthofinder/ -o ./results
+cDNA
+orthofinder -t 6 -a 6 -d -f ../../Ensembl_Data/cdDNA/extracted_fa/longest_cdna/ -o ./results
+-d is used to inform orthofinder that we are using cdna
+-a is used to request more threads for analysis down stream.
