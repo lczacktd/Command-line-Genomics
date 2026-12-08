@@ -1,0 +1,20 @@
+code to collect all data
+All data was collected from Emsembl (https://www.ensembl.org/)
+cDNA
+wget(http://ftp.ebi.ac.uk/pub/ensemblorganisms/GCA/900/519/105/1/community_iwgsc/2018_04/geneset/cdna.fa.bgz)
+Protein
+wget(http://ftp.ebi.ac.uk/pub/ensemblorganisms/GCA/900/519/105/1/community_iwgsc/2018_04/geneset/pep.fa.bgz)
+
+this was conducted for Assembleys:
+IWGSC
+IRGSP-1.0
+Os117425RS1
+ASM195236v2
+ZSv2.0
+Zm-B73-REFERENCE-NAM-5.0
+Svevo.v1
+MorexV3_pseudomolecules_assembly
+Hvulgare_HID380_BPGv2
+Hvulgare_FT286_BPGv2
+Sorghum_bicolor_NCBIv3
+Aet_v4.0
