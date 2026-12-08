@@ -1,0 +1,117 @@
+Trimming Data
+
+cDNA
+mkdir -p longest_cdna
+
+for f in *.fa; do
+  [ -e "$f" ] || continue
+  out="longest_cdna/$f"
+  awk '
+    /^>/ {
+      if (header != "") {
+        len = length(seq)
+        if (!(gene in max_len) || len > max_len[gene]) {
+          max_len[gene] = len
+          best_header[gene] = header
+          best_seq[gene] = seq
+        }
+      }
+      header = substr($0, 2)
+      gene = ""
+      if (match($0, /gene:[^[:space:]]+/)) {
+        gene = substr($0, RSTART + 5, RLENGTH - 5)
+      } else {
+        gene = $1
+        sub(/^>/, "", gene)
+      }
+      seq = ""
+      next
+    }
+    {
+      gsub(/[[:space:]]/, "", $0)
+      seq = seq $0
+    }
+    END {
+      if (header != "") {
+        len = length(seq)
+        if (!(gene in max_len) || len > max_len[gene]) {
+          max_len[gene] = len
+          best_header[gene] = header
+          best_seq[gene] = seq
+        }
+      }
+      for (g in best_seq) {
+        printf ">%s\n", best_header[g]
+        s = best_seq[g]
+        for (i = 1; i <= length(s); i += 80) {
+          printf "%s\n", substr(s, i, 80)
+        }
+      }
+    }
+  ' "$f" > "$out"
+  echo "Wrote $out ($(grep -c '^>' "$out") genes)"
+done
+# Check data output.
+ls -lh longest_cdna/
+echo "Raw headers:      $(grep -c '^>' Durum_Wheat_cdna.fa)"
+echo "Filtered headers: $(grep -c '^>' longest_cdna/Durum_Wheat_cdna.fa)"
+
+For Protein
+mkdir -p longest_pep
+
+for f in *.pep.fa; do
+  [ -e "$f" ] || continue
+  out="longest_pep/$f"
+  awk '
+    /^>/ {
+      if (header != "") {
+        len = length(seq)
+        if (!(gene in max_len) || len > max_len[gene]) {
+          max_len[gene] = len
+          best_header[gene] = header
+          best_seq[gene] = seq
+        }
+      }
+      header = substr($0, 2)
+      gene = ""
+      if (match($0, /gene:[^[:space:]]+/)) {
+        gene = substr($0, RSTART + 5, RLENGTH - 5)
+      } else {
+        gene = $1
+        sub(/^>/, "", gene)
+      }
+      seq = ""
+      next
+    }
+    {
+      gsub(/[[:space:]]/, "", $0)
+      gsub(/\*$/, "", $0)
+      seq = seq $0
+    }
+    END {
+      if (header != "") {
+        len = length(seq)
+        if (!(gene in max_len) || len > max_len[gene]) {
+          max_len[gene] = len
+          best_header[gene] = header
+          best_seq[gene] = seq
+        }
+      }
+      for (g in best_seq) {
+        printf ">%s\n", best_header[g]
+        s = best_seq[g]
+        for (i = 1; i <= length(s); i += 80) {
+          printf "%s\n", substr(s, i, 80)
+        }
+      }
+    }
+  ' "$f" > "$out"
+  echo "Wrote $out ($(grep -c '^>' "$out") genes)"
+done
+# check output data
+ls -lh longest_pep/
+sample="Durum_Wheat.pep.fa"
+echo "Raw headers:      $(grep -c '^>' "$sample")"
+echo "Filtered headers: $(grep -c '^>' "longest_pep/$sample")"
+
+
