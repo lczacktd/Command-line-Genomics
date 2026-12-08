@@ -1,0 +1,12 @@
+Node support code:
+
+astral-pro3	Invokes the ASTRAL-Pro 3 executable for multi-copy gene tree quartet analysis.
+-C	Score-only mode (sets search rounds/placement to score a fixed tree rather than infer a new topology).
+-c Species_Tree/SpeciesTree_rooted.txt	Constraint / target species tree in Newick format to be scored and annotated.
+-a gene_to_species_map.txt	Gene-to-species mapping file linking individual gene/allele tip labels in the gene trees to their species names.
+-u 2	Output/annotation verbosity level (2), controlling how detailed branch annotations/statistics are written in the output.
+-t 6	Thread count (6), running computation across 6 CPU threads.
+-o SpeciesTree_quartet_scored.nwk	Output file in Newick format containing the scored/annotated species tree.
+all_resolved_trees.nwk	Input gene trees file (Newick format) used to compute quartet support.
+
+astral-pro3 -C -c Species_Tree/SpeciesTree_rooted.txt \ -a gene_to_species_map.txt \ -u 2 \ -t 6 \ -o SpeciesTree_quartet_scored.nwk \ all_resolved_trees.nwk 
